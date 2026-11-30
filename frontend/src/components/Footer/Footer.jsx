@@ -22,27 +22,31 @@ const SOCIALS = [
 export default function Footer() {
   return (
     <footer className="footer" id="footer">
-      <div className="container footer__grid">
-        {/* Column 1 – brand */}
-        <div className="footer__brand">
-          <Logo variant="footer" />
-          <p>{SITE.tagline}</p>
-          <div className="footer__social">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.name}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-              >
-                <Icon name={s.name} size={16} />
-              </a>
-            ))}
+      {/* Top band – logo, tagline and quick actions */}
+      <div className="container">
+        <div className="footer__top">
+          <div className="footer__brand">
+            <Logo variant="footer" />
+            <p>{SITE.tagline}</p>
+          </div>
+          <div className="footer__actions">
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--gold"
+            >
+              Chat on WhatsApp
+            </a>
+            <Link to="/contact" className="btn btn--outline">
+              Send an Enquiry
+            </Link>
           </div>
         </div>
+      </div>
 
-        {/* Column 2 – explore */}
+      <div className="container footer__grid">
+        {/* Column 1 – explore */}
         <div className="footer__col">
           <h3 className="footer__title">Explore</h3>
           <ul>
@@ -54,19 +58,19 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Column 3 – spices */}
+        {/* Column 2 – spices */}
         <div className="footer__col">
           <h3 className="footer__title">Our Spices</h3>
-          <ul>
+          <ul className="footer__spices">
             {PRODUCTS.map((p) => (
               <li key={p.slug}>
-                <Link to="/products">{p.name}</Link>
+                <Link to={`/products/${p.slug}`}>{p.name}</Link>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Column 4 – contact */}
+        {/* Column 3 – contact */}
         <div className="footer__col">
           <h3 className="footer__title">Contact</h3>
           <ul className="footer__contact">
@@ -85,12 +89,27 @@ export default function Footer() {
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </li>
           </ul>
+          <div className="footer__social">
+            {SOCIALS.map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+              >
+                <Icon name={s.name} size={18} />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="container footer__bottom">
-        <p>© {new Date().getFullYear()} FragCeylon. All rights reserved.</p>
-        <BackToTop />
+      <div className="footer__bar">
+        <div className="container footer__bottom">
+          <p>© {new Date().getFullYear()} FragCeylon (Pvt) Ltd. All rights reserved.</p>
+          <BackToTop />
+        </div>
       </div>
     </footer>
   );

@@ -11,7 +11,7 @@
 }
 
 .logo--footer .logo__img {
-  height: 230px;
+  height: clamp(96px, 11vw, 150px);
 }
 
 /* Contact card */
