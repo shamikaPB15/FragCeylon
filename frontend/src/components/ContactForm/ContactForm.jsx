@@ -64,8 +64,8 @@ export default function ContactForm({ product = '', initialMessage = '' }) {
   };
 
   const field = (name, label, type = 'text', extra = {}) => (
-    <div className="cf__field">
-      <label htmlFor={`cf-${name}`} className="sr-only">
+    <div className={`cf__field cf__field--${name}`}>
+      <label htmlFor={`cf-${name}`}>
         {label}
       </label>
       {type === 'textarea' ? (
@@ -102,17 +102,30 @@ export default function ContactForm({ product = '', initialMessage = '' }) {
   );
 
   return (
-    <form className="contact-card cf" onSubmit={handleSubmit} noValidate>
+    <form className="cf" onSubmit={handleSubmit} noValidate>
       {product && (
         <p className="cf__product">
           Enquiring about: <strong>{product}</strong>
         </p>
       )}
 
-      {field('fullName', 'Full Name', 'text', { autoComplete: 'name', maxLength: 100 })}
-      {field('email', 'Email Address', 'email', { autoComplete: 'email' })}
-      {field('phone', 'Phone Number', 'tel', { autoComplete: 'tel' })}
-      {field('message', 'Your Message', 'textarea', { maxLength: 3000 })}
+      {field('fullName', 'Full Name', 'text', {
+        autoComplete: 'name',
+        maxLength: 100,
+        placeholder: 'Your name',
+      })}
+      {field('email', 'Email Address', 'email', {
+        autoComplete: 'email',
+        placeholder: 'you@example.com',
+      })}
+      {field('phone', 'Phone Number', 'tel', {
+        autoComplete: 'tel',
+        placeholder: '+94 71 234 5678',
+      })}
+      {field('message', 'Your Message', 'textarea', {
+        maxLength: 3000,
+        placeholder: 'Tell us which spices and quantities you need',
+      })}
 
       {/* Honeypot – hidden from people, bots fill it in */}
       <div className="cf__hp" aria-hidden="true">

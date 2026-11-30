@@ -1,46 +1,255 @@
-.contact-page {
-  background: #faf8f5;
-  padding: 80px 0 96px;
+/* ---------- Hero ---------- */
+.contact-page .hero--md {
+  min-height: clamp(560px, max(82vh, 46vw), 900px);
 }
 
-.contact-page__head {
-  margin-bottom: 64px;
+.contact-page .hero__bg .img-real {
+  object-position: right center;
 }
 
-.contact-page__head h1 {
-  font-size: clamp(2.1rem, 5vw, 3.2rem);
+/* The left of the photo is already dark; this just keeps the text crisp */
+.contact-page .hero__overlay {
+  background: linear-gradient(90deg, rgba(20, 11, 6, 0.55) 0%, rgba(20, 11, 6, 0.25) 30%, transparent 45%);
+}
+
+/* Smaller screens: photo first, text underneath */
+@media (max-width: 1099px) {
+  .contact-page .hero--md {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    background: #140b06;
+  }
+
+  .contact-page .hero__bg {
+    position: static;
+    aspect-ratio: 4 / 3;
+  }
+
+  .contact-page .hero__overlay {
+    display: none;
+  }
+
+  .contact-page .hero__content {
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+}
+
+/* Phones: trim more of the empty dark side */
+@media (max-width: 640px) {
+  .contact-page .hero__bg {
+    aspect-ratio: 1;
+  }
+}
+
+.contact-page .hero__eyebrow {
+  font-size: 0.95rem;
+}
+
+.contact-page .hero__title {
+  font-size: clamp(2.7rem, 5.6vw, 5.2rem);
+}
+
+.contact-page .hero__subtitle {
+  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+}
+
+/* ---------- Quick contact cards (below the hero, so the photo is not covered) ---------- */
+.methods {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  display: grid;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.methods__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--white);
+  border-radius: var(--radius);
+  border-top: 4px solid var(--gold);
+  padding: 34px 20px 28px;
+  box-shadow: var(--shadow-hover);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.methods__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(43, 29, 20, 0.2);
+}
+
+.methods__icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #2b1d14;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  transition: background var(--transition), color var(--transition);
+}
+
+.methods__card:hover .methods__icon {
+  background: var(--gold);
+  color: #2b1d14;
+}
+
+.methods__card h2 {
+  font-size: 1.4rem;
+}
+
+.methods__card p {
+  color: var(--text-soft);
+  font-size: 0.98rem;
+  margin-bottom: 14px;
+}
+
+.methods__links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  max-width: 100%;
+}
+
+.methods__links a {
   font-weight: 600;
-  color: var(--text);
+  font-size: 0.95rem;
+  color: var(--cinnamon);
+  overflow-wrap: anywhere;
+}
+
+.methods__links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Section headings ---------- */
+.contact-head {
+  margin-bottom: 44px;
+}
+
+.contact-head__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 14px;
+}
+
+.contact-head__eyebrow::before {
+  content: '';
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.contact-head h2 {
+  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.contact-head h2 span {
+  color: var(--cinnamon);
+}
+
+.contact-head p {
+  margin-top: 12px;
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+  color: var(--text-soft);
+}
+
+/* ---------- Enquiry panel ---------- */
+.enquiry {
+  scroll-margin-top: var(--nav-height);
+}
+
+.enquiry__panel {
+  display: grid;
+  background: var(--white);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(43, 29, 20, 0.16);
+}
+
+/* ---------- Map ---------- */
+.locate {
+  background: linear-gradient(180deg, var(--cream-dark) 0%, var(--cream) 100%);
+}
+
+.locate__frame {
+  position: relative;
+  display: grid;
+  gap: 20px;
+}
+
+.locate__card {
+  background: radial-gradient(circle at 100% 0%, rgba(217, 164, 65, 0.25), transparent 55%), #2b1d14;
+  color: var(--cream);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-hover);
+}
+
+.locate__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #2b1d14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.locate__card h3 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.locate__card p {
+  color: rgba(251, 246, 238, 0.82);
   margin-bottom: 22px;
 }
 
-.contact-page__head h1 span {
-  display: block;
-  color: var(--gold-dark);
-}
-
-.contact-page__head p {
-  color: var(--text-soft);
-  font-size: 1.02rem;
-}
-
-.contact-page__grid {
-  display: grid;
-  gap: 28px;
-  margin-bottom: 52px;
-}
-
-.contact-page__grid > * {
-  height: 100%;
+@media (min-width: 640px) {
+  .methods {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 900px) {
-  .contact-page {
-    padding: 110px 0 120px;
+  .enquiry__panel {
+    grid-template-columns: 2fr 3fr;
   }
 
-  .contact-page__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
+  /* Address card floats over the map */
+  .locate__frame .map-embed {
+    height: 500px;
+  }
+
+  .locate__card {
+    position: absolute;
+    right: 28px;
+    bottom: 28px;
+    width: 340px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .methods {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

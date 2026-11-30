@@ -1,7 +1,34 @@
 .cf {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 20px;
+  padding: 40px 28px;
+}
+
+.cf label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cinnamon);
+}
+
+/* Wider screens: email and phone share a row */
+@media (min-width: 640px) {
+  .cf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cf > *:not(.cf__field--email, .cf__field--phone) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) {
+  .cf {
+    padding: 52px 48px;
+  }
 }
 
 .cf__product {
