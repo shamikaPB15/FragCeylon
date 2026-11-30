@@ -1,159 +1,340 @@
+/* ---------- Hero ---------- */
+/* Text sits along the bottom so it does not cover the faces in the photo */
+.about-page .hero--md {
+  min-height: clamp(520px, 80vh, 780px);
+  align-items: flex-end;
+}
+
+.about-page .hero__bg .img-real {
+  object-position: center 15%;
+}
+
+.about-page .hero__overlay {
+  background: linear-gradient(0deg, rgba(31, 21, 15, 0.94) 0%, rgba(31, 21, 15, 0.7) 22%, rgba(31, 21, 15, 0) 52%);
+}
+
+.about-page .hero__content {
+  padding-top: 24px;
+  padding-bottom: 36px;
+}
+
+.about-page .hero__eyebrow {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.about-page .hero__title {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  margin-bottom: 6px;
+}
+
+.about-page .hero__subtitle {
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+}
+
+/* Phones: show the whole photo, with the text underneath it */
+@media (max-width: 640px) {
+  .about-page .hero--md {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    background: #1f150f;
+  }
+
+  .about-page .hero__bg {
+    position: static;
+    aspect-ratio: 2752 / 1536;
+  }
+
+  .about-page .hero__overlay {
+    display: none;
+  }
+
+  .about-page .hero__content {
+    padding-bottom: 28px;
+  }
+}
+
+/* ---------- Shared section heading ---------- */
+.about-head {
+  margin-bottom: 48px;
+}
+
+.about-head__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 14px;
+}
+
+.about-head__eyebrow::before {
+  content: '';
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.about-head h2 {
+  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.about-head h2 span {
+  color: var(--cinnamon);
+}
+
+.about-head p {
+  margin-top: 12px;
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  color: var(--text-soft);
+}
+
+/* Dark sections, matching the home page and footer */
+.about-dark {
+  background: radial-gradient(circle at 90% 0%, rgba(217, 164, 65, 0.22), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(162, 59, 42, 0.25), transparent 45%),
+    linear-gradient(180deg, #2b1d14 0%, #1f150f 100%);
+  color: var(--cream);
+}
+
+.about-dark .about-head__eyebrow,
+.about-dark .about-head h2 span {
+  color: var(--gold);
+}
+
+.about-dark .about-head p {
+  color: rgba(251, 246, 238, 0.8);
+}
+
+/* ---------- Intro ---------- */
 .about-intro {
-  margin-bottom: 0;
+  background: radial-gradient(circle at 0% 0%, rgba(217, 164, 65, 0.16), transparent 40%),
+    linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+}
+
+.about-intro__grid {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+}
+
+.about-intro .about-head {
+  margin-bottom: 24px;
+}
+
+.about-intro__text p {
+  font-size: clamp(1.1rem, 1.35vw, 1.4rem);
+  line-height: 1.9;
+  color: var(--text-soft);
+  border-left: 3px solid var(--gold);
+  padding-left: 24px;
+  margin-bottom: 32px;
 }
 
 /* ---------- Vision & Mission ---------- */
 .vm {
   display: grid;
-  gap: 24px;
+  gap: 28px;
 }
 
 .vm__card {
-  position: relative;
-  background: var(--cream);
-  border-radius: var(--radius);
-  padding: 40px 32px;
+  background: rgba(251, 246, 238, 0.05);
   border: 1px solid rgba(217, 164, 65, 0.35);
-  overflow: hidden;
-}
-
-.vm__card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--cinnamon), var(--gold));
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 48px 36px;
 }
 
 .vm__icon {
-  width: 60px;
-  height: 60px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  background: var(--cinnamon);
-  color: var(--cream);
+  background: var(--gold);
+  color: #2b1d14;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .vm__card h3 {
-  font-size: 1.6rem;
-  margin-bottom: 12px;
+  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+  margin-bottom: 14px;
 }
 
 .vm__card p {
-  color: var(--text-soft);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: rgba(251, 246, 238, 0.82);
 }
 
 /* ---------- Why choose us ---------- */
+.about-why {
+  background: var(--cream);
+}
+
 .why-grid {
   display: grid;
-  gap: 20px;
+  gap: 24px;
 }
 
 .why-card {
+  position: relative;
   display: flex;
-  gap: 18px;
+  gap: 20px;
   align-items: flex-start;
   background: var(--white);
   border-radius: var(--radius);
-  padding: 26px 24px;
+  border-bottom: 3px solid transparent;
+  padding: 62px 30px 36px; /* top space is for the number */
   box-shadow: var(--shadow);
+  overflow: hidden;
   /* keep the fade-in (opacity) transition from .reveal */
-  transition: opacity 0.7s ease, transform 0.4s ease, box-shadow var(--transition);
+  transition: opacity 0.7s ease, transform 0.4s ease, box-shadow var(--transition),
+    border-color var(--transition);
 }
 
 .why-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  border-bottom-color: var(--gold);
   box-shadow: var(--shadow-hover);
 }
 
 .why-card__icon {
   flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba(217, 164, 65, 0.15);
-  color: var(--cinnamon);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #2b1d14;
+  color: var(--gold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .why-card h3 {
-  font-size: 1.12rem;
-  margin-bottom: 4px;
+  font-size: 1.35rem;
+  margin-bottom: 6px;
 }
 
 .why-card p {
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   color: var(--text-soft);
+}
+
+/* Large faded number in the corner */
+.why-card__number {
+  position: absolute;
+  top: 6px;
+  right: 16px;
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: rgba(217, 164, 65, 0.22);
+  pointer-events: none;
 }
 
 /* ---------- Team ---------- */
 .team-grid {
   display: grid;
-  gap: 26px;
+  gap: 28px;
+}
+
+.about-team .team-card {
+  color: var(--text);
+  border-bottom: 4px solid var(--gold);
+}
+
+.about-team .team-card__photo {
+  aspect-ratio: 4 / 3;
+}
+
+.about-team .team-card__photo .img-ph {
+  background: radial-gradient(circle at 50% 40%, #6e3820, #2b1d14 75%);
+  color: var(--gold);
+}
+
+.about-team .team-card__photo .img-ph small {
+  display: none;
 }
 
 /* ---------- Business description ---------- */
+.about-craft {
+  background: var(--white);
+}
+
 .story {
   display: grid;
-  gap: 40px;
+  gap: 56px;
   align-items: center;
 }
 
+/* Photo with an offset gold frame */
 .story__media {
+  position: relative;
   aspect-ratio: 5 / 4;
+  margin: 0 18px 18px 0;
+}
+
+.story__media::before {
+  content: '';
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 2px solid var(--gold);
   border-radius: var(--radius);
-  overflow: hidden;
+}
+
+.story__media > * {
+  position: relative;
+  border-radius: var(--radius);
   box-shadow: var(--shadow-hover);
 }
 
-.story__text .eyebrow {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--gold-dark);
-  margin-bottom: 10px;
+.story__text .about-head {
+  margin-bottom: 24px;
 }
 
-.story__text h2 {
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  margin-bottom: 20px;
-}
-
-.story__text p {
+.story__text > p {
+  font-size: 1.12rem;
+  line-height: 1.85;
   color: var(--text-soft);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+}
+
+.story__text .btn {
+  margin-top: 12px;
 }
 
 @media (min-width: 640px) {
-  .why-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .why-grid,
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 900px) {
+  .about-intro__grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 72px;
+  }
+
   .vm {
     grid-template-columns: repeat(2, 1fr);
   }
-  .why-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+
+  .why-grid,
   .team-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
   .story {
     grid-template-columns: 1fr 1fr;
-    gap: 64px;
+    gap: 72px;
   }
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Hero from '../../components/Hero/Hero.jsx';
 import TeamCard from '../../components/TeamCard/TeamCard.jsx';
 import Testimonials from '../../components/Testimonials/Testimonials.jsx';
@@ -7,41 +8,59 @@ import Icon from '../../components/Icons.jsx';
 import { TEAM, WHY_CHOOSE_US } from '../../data/siteData.js';
 import './About.css';
 
+// Section heading in the same style as the home page
+function Heading({ eyebrow, title, highlight, text }) {
+  return (
+    <Reveal className="about-head">
+      <span className="about-head__eyebrow">{eyebrow}</span>
+      <h2>
+        {title} <span>{highlight}</span>
+      </h2>
+      {text && <p>{text}</p>}
+    </Reveal>
+  );
+}
+
 export default function About() {
   return (
-    <>
+    <div className="about-page">
       {/* ---------- HERO ---------- */}
-      {/* REPLACE: /images/about-hero.jpg (1920×700) */}
       <Hero
         image="/images/about-hero.jpg"
-        imageLabel="About Hero Image – 1920×700"
+        imageLabel="About Hero Image"
         eyebrow="About FragCeylon"
         title="Our Story"
         subtitle="Rooted in Sri Lanka's spice heritage."
       />
 
       {/* ---------- INTRO – BUSINESS & PEOPLE ---------- */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-header about-intro">
-            <span className="eyebrow">Who We Are</span>
-            <h2>From Sri Lankan Spice Gardens to Your Kitchen</h2>
-            <p className="lead">
+      <section className="section about-intro">
+        <div className="container about-intro__grid">
+          <Heading
+            eyebrow="Who We Are"
+            title="From Sri Lankan Spice Gardens to"
+            highlight="Your Kitchen"
+          />
+          <Reveal className="about-intro__text" delay={120}>
+            <p>
               FragCeylon was started by a small team who grew up surrounded by the sights and scents
               of Sri Lankan spice gardens. We saw how much care local farmers put into their harvest
               and wanted to share that quality with the world. Based in Kurunegala, we partner
               directly with growers and handle every step ourselves, from selection and drying to
               grading and packing, so you get spices that are honest, fresh and truly Ceylon.
             </p>
+            <Link to="/products" className="btn btn--dark">
+              Explore Our Spices
+            </Link>
           </Reveal>
         </div>
       </section>
 
       {/* ---------- VISION & MISSION ---------- */}
-      <section className="section section--alt">
+      <section className="section about-dark">
         <div className="container vm">
           <Reveal className="vm__card">
-            <span className="vm__icon"><Icon name="eye" size={28} /></span>
+            <span className="vm__icon"><Icon name="eye" size={30} /></span>
             <h3>Our Vision</h3>
             <p>
               To be a trusted name worldwide for authentic Ceylon spices, bringing the true taste of
@@ -49,7 +68,7 @@ export default function About() {
             </p>
           </Reveal>
           <Reveal className="vm__card" delay={120}>
-            <span className="vm__icon"><Icon name="target" size={28} /></span>
+            <span className="vm__icon"><Icon name="target" size={30} /></span>
             <h3>Our Mission</h3>
             <p>
               To source the finest spices directly from Sri Lankan farmers, process them with care and
@@ -61,21 +80,25 @@ export default function About() {
       </section>
 
       {/* ---------- WHY CHOOSE US ---------- */}
-      <section className="section">
+      <section className="section about-why">
         <div className="container">
-          <Reveal className="section-header">
-            <span className="eyebrow">Our Promise</span>
-            <h2>Why Choose Us</h2>
-            <p>Six reasons home cooks, chefs and businesses choose FragCeylon.</p>
-          </Reveal>
+          <Heading
+            eyebrow="Our Promise"
+            title="Why"
+            highlight="Choose Us"
+            text="Six reasons home cooks, chefs and businesses choose FragCeylon."
+          />
           <div className="why-grid">
             {WHY_CHOOSE_US.map((item, i) => (
               <Reveal key={item.title} delay={i * 80} className="why-card">
-                <span className="why-card__icon"><Icon name={item.icon} size={24} /></span>
+                <span className="why-card__icon"><Icon name={item.icon} size={28} /></span>
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </div>
+                <span className="why-card__number" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
               </Reveal>
             ))}
           </div>
@@ -83,13 +106,14 @@ export default function About() {
       </section>
 
       {/* ---------- THE PEOPLE BEHIND ---------- */}
-      <section className="section section--alt">
+      <section className="section about-dark about-team">
         <div className="container">
-          <Reveal className="section-header">
-            <span className="eyebrow">Our Team</span>
-            <h2>The People Behind FragCeylon</h2>
-            <p>A small, passionate team that cares about every pack that leaves our hands.</p>
-          </Reveal>
+          <Heading
+            eyebrow="Our Team"
+            title="The People Behind"
+            highlight="FragCeylon"
+            text="A small, passionate team that cares about every pack that leaves our hands."
+          />
           {/* PLACEHOLDER team – edit TEAM in src/data/siteData.js */}
           <div className="team-grid">
             {TEAM.map((member, i) => (
@@ -102,19 +126,22 @@ export default function About() {
       </section>
 
       {/* ---------- BUSINESS DESCRIPTION ---------- */}
-      <section className="section">
+      <section className="section about-craft">
         <div className="container story">
           <Reveal className="story__media">
-            {/* REPLACE: /images/about-business.jpg (1000×800) */}
             <ImagePlaceholder
               src="/images/about-business.jpg"
-              alt="FragCeylon spices being prepared"
+              alt="Turmeric, ginger and ground spices on a banana leaf"
               label="Business Image – 1000×800"
             />
           </Reveal>
           <Reveal className="story__text" delay={120}>
-            <span className="eyebrow">Our Craft</span>
-            <h2>Grown with Care, Packed with Pride</h2>
+            <div className="about-head">
+              <span className="about-head__eyebrow">Our Craft</span>
+              <h2>
+                Grown with Care, <span>Packed with Pride</span>
+              </h2>
+            </div>
             <p>
               Every spice we offer begins its journey in the fertile soils of Sri Lanka. We work hand
               in hand with experienced farmers who use time-honoured methods passed down through
@@ -127,12 +154,15 @@ export default function About() {
               personal. When you choose FragCeylon, you are not only getting pure, flavourful spices.
               You are also supporting the local communities who grow them.
             </p>
+            <Link to="/contact" className="btn btn--dark">
+              Get in Touch
+            </Link>
           </Reveal>
         </div>
       </section>
 
       {/* ---------- TESTIMONIALS ---------- */}
-      <Testimonials alt />
-    </>
+      <Testimonials />
+    </div>
   );
 }
