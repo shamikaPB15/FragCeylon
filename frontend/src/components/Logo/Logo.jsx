@@ -4,8 +4,8 @@ import './Logo.css';
 // "height" also caps the size if the stylesheet has not loaded yet.
 const LOGOS = {
   nav: { src: '/images/logo/logo-nav-white.png', height: 76 },
-  // Same logo with cream lettering, for the dark footer
-  footer: { src: '/images/logo/logo-footer.png', height: 230 },
+  // White logo for the dark footer
+  footer: { src: '/images/logo/logo-footer-white.png', height: 150 },
   card: { src: '/images/logo/logo-stacked-pvt-ltd.png', height: 130 },
 };
 

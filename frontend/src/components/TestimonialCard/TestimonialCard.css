@@ -1,31 +1,52 @@
+/* Colours can be overridden per card (see Testimonials.css) */
 .t-card {
   position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--white);
+  background: var(--card-bg, var(--white));
+  color: var(--card-text, var(--text));
+  border: 1px solid rgba(217, 164, 65, 0.35);
   border-radius: var(--radius);
-  padding: 30px 26px;
-  box-shadow: var(--shadow);
-  border-top: 3px solid var(--gold);
+  padding: 48px 30px 30px;
+  box-shadow: var(--shadow-hover);
+  transition: transform var(--transition), border-color var(--transition);
 }
 
+.t-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+/* Gold quote badge on the top edge */
 .t-card::before {
   content: '“';
   position: absolute;
-  top: 6px;
-  right: 22px;
+  top: -28px;
+  left: 28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  background: var(--gold);
+  color: #2b1d14;
   font-family: var(--font-heading);
-  font-size: 5rem;
+  font-size: 3.4rem;
   line-height: 1;
-  color: rgba(217, 164, 65, 0.2);
+  box-shadow: 0 8px 18px rgba(217, 164, 65, 0.4);
 }
 
 .t-card__stars {
   display: flex;
-  gap: 3px;
-  color: #e3d8c8;
-  margin-bottom: 16px;
+  gap: 4px;
+  color: var(--star-off, #e3d8c8);
+  margin-bottom: 18px;
+}
+
+.t-card__stars svg {
+  fill: currentColor;
 }
 
 .t-card__stars .is-on {
@@ -34,26 +55,30 @@
 
 .t-card__quote {
   flex: 1;
-  font-size: 0.95rem;
+  font-size: 1.2rem;
+  line-height: 1.75;
   font-style: italic;
-  color: var(--text-soft);
-  margin-bottom: 22px;
+  margin-bottom: 26px;
 }
 
 .t-card__author {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(217, 164, 65, 0.35);
 }
 
 .t-card__avatar {
-  width: 44px;
-  height: 44px;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: var(--cinnamon);
+  border: 2px solid var(--gold);
   color: var(--cream);
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -61,11 +86,10 @@
 
 .t-card__author strong {
   display: block;
-  font-size: 0.95rem;
-  color: var(--text);
+  font-size: 1.02rem;
 }
 
 .t-card__author small {
-  color: var(--text-soft);
-  font-size: 0.8rem;
+  color: var(--card-soft, var(--text-soft));
+  font-size: 0.85rem;
 }

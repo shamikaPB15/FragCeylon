@@ -1,69 +1,79 @@
 .footer {
-  background: linear-gradient(180deg, #2b1d14 0%, var(--footer-bg) 100%);
+  background: radial-gradient(circle at 0% 0%, rgba(217, 164, 65, 0.2), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgba(162, 59, 42, 0.22), transparent 42%),
+    linear-gradient(180deg, #2b1d14 0%, var(--footer-bg) 100%);
   color: rgba(251, 246, 238, 0.8);
   padding-top: 72px;
-  border-top: 3px solid var(--gold);
+  border-top: 4px solid var(--gold);
 }
 
-.footer__grid {
-  display: grid;
-  gap: 40px;
-  grid-template-columns: 1fr;
+/* ---------- Top band ---------- */
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 48px;
+  margin-bottom: 56px;
+  border-bottom: 1px solid rgba(217, 164, 65, 0.35);
 }
 
 .footer__brand p {
-  margin: 18px 0 22px;
-  max-width: 300px;
-  font-size: 0.95rem;
+  margin-top: 22px;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-style: italic;
+  color: var(--cream);
 }
 
-.footer__social {
+.footer__actions {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
-.footer__social a {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(217, 164, 65, 0.6);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  transition: background var(--transition), color var(--transition);
-}
-
-.footer__social a:hover {
-  background: var(--gold);
-  color: var(--text);
+/* ---------- Columns ---------- */
+.footer__grid {
+  display: grid;
+  gap: 48px;
+  grid-template-columns: 1fr;
 }
 
 .footer__title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 1.15rem;
+  font-size: 1.45rem;
   color: var(--cream);
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .footer__title::after {
   content: '';
-  width: 26px;
-  height: 2px;
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 10px;
   background: var(--gold);
 }
 
 .footer__col ul {
   list-style: none;
   display: grid;
-  gap: 9px;
-  font-size: 0.92rem;
+  align-content: start;
+  gap: 12px;
+  font-size: 1rem;
+}
+
+.footer__col ul.footer__spices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
 }
 
 .footer__col a {
-  transition: color var(--transition);
+  display: inline-block;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.footer__col ul:not(.footer__contact) a:hover {
+  transform: translateX(5px);
 }
 
 .footer__col a:hover {
@@ -72,16 +82,17 @@
 
 .footer__contact li {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: flex-start;
 }
 
 .footer__icon {
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: rgba(217, 164, 65, 0.15);
+  border: 1px solid rgba(217, 164, 65, 0.5);
+  background: rgba(217, 164, 65, 0.12);
   color: var(--gold);
   display: inline-flex;
   align-items: center;
@@ -90,20 +101,51 @@
 
 .footer__contact a,
 .footer__contact span:last-child {
-  padding-top: 4px;
+  padding-top: 5px;
   word-break: break-word;
 }
 
-.footer__bottom {
+.footer__social {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.footer__social a {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 164, 65, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.footer__social a:hover {
+  background: var(--gold);
+  color: var(--text);
+  transform: translateY(-4px);
+}
+
+/* ---------- Bottom bar ---------- */
+.footer__bar {
+  margin-top: 64px;
+  background: rgba(0, 0, 0, 0.28);
+  border-top: 1px solid rgba(251, 246, 238, 0.1);
+}
+
+.footer__bar .footer__bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 56px;
-  padding-top: 24px;
-  padding-bottom: 32px;
-  border-top: 1px solid rgba(251, 246, 238, 0.12);
-  font-size: 0.85rem;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  /* keeps "back to top" clear of the floating WhatsApp button */
+  padding-right: calc(var(--page-gutter) + 72px);
+  font-size: 0.9rem;
 }
 
 @media (min-width: 640px) {
@@ -114,6 +156,7 @@
 
 @media (min-width: 1024px) {
   .footer__grid {
-    grid-template-columns: 1.4fr 0.8fr 1fr 1.3fr;
+    grid-template-columns: 0.7fr 1.5fr 1.2fr;
+    gap: 64px;
   }
 }

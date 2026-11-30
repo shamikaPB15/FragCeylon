@@ -13,12 +13,19 @@ import './Testimonials.css';
 export default function Testimonials({ title = 'What Our Customers Say', alt = false }) {
   const testimonials = useApiData(getTestimonials, TESTIMONIALS);
 
+  // The last two words of the title are highlighted
+  const words = title.split(' ');
+  const lead = words.slice(0, -2).join(' ');
+  const highlight = words.slice(-2).join(' ');
+
   return (
-    <section className={`section testimonials ${alt ? 'section--alt' : ''}`}>
+    <section className={`section testimonials ${alt ? 'testimonials--alt' : ''}`}>
       <div className="container">
-        <Reveal className="section-header">
-          <span className="eyebrow">Testimonials</span>
-          <h2>{title}</h2>
+        <Reveal className="testimonials__header">
+          <span className="testimonials__eyebrow">Testimonials</span>
+          <h2>
+            {lead} <span>{highlight}</span>
+          </h2>
           <p>Real words from home cooks, chefs and spice lovers who trust FragCeylon.</p>
         </Reveal>
 

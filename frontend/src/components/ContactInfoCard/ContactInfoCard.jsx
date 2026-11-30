@@ -1,48 +1,40 @@
-import Logo from '../Logo/Logo.jsx';
 import Icon from '../Icons.jsx';
-import { SITE, whatsappLink } from '../../data/siteData.js';
+import { SITE } from '../../data/siteData.js';
 import './ContactInfoCard.css';
 
-// Left card on the Contact page: logo, contact details, WhatsApp + Call buttons
+const HELP_WITH = [
+  { icon: 'leaf', title: 'Product Enquiries', text: 'Questions about any of our spices.' },
+  { icon: 'box', title: 'Bulk Orders', text: 'Supply for restaurants, retailers and wholesale.' },
+  { icon: 'tag', title: 'Custom Packaging', text: 'Packs made to suit your needs.' },
+];
+
+// Dark side panel next to the contact form: what we help with + opening hours
 export default function ContactInfoCard() {
   return (
-    <div className="contact-card info-card">
-      <Logo variant="card" />
+    <div className="info-card">
+      <h3>How Can We Help?</h3>
 
       <ul className="info-card__list">
-        {SITE.phones.map((p) => (
-          <li key={p.tel}>
-            <span className="info-card__icon"><Icon name="phone" size={18} /></span>
-            <a href={`tel:${p.tel}`}>{p.display}</a>
+        {HELP_WITH.map((item) => (
+          <li key={item.title}>
+            <span className="info-card__icon">
+              <Icon name={item.icon} size={22} />
+            </span>
+            <span>
+              <strong>{item.title}</strong>
+              <small>{item.text}</small>
+            </span>
           </li>
         ))}
-        <li>
-          {/* PLACEHOLDER opening hours – edit SITE.hours in src/data/siteData.js */}
-          <span className="info-card__icon"><Icon name="clock" size={18} /></span>
-          <span>{SITE.hours}</span>
-        </li>
-        <li>
-          <span className="info-card__icon"><Icon name="mail" size={18} /></span>
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        </li>
-        <li>
-          <span className="info-card__icon"><Icon name="pin" size={18} /></span>
-          <span>{SITE.address}</span>
-        </li>
       </ul>
 
-      <div className="info-card__actions">
-        <a
-          href={whatsappLink('Hi FragCeylon, I would like to know more about your spices.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn--gold"
-        >
-          WhatsApp
-        </a>
-        <a href={`tel:${SITE.phones[0].tel}`} className="btn btn--gold">
-          Call Now
-        </a>
+      {/* PLACEHOLDER opening hours – edit SITE.hours in src/data/siteData.js */}
+      <div className="info-card__hours">
+        <Icon name="clock" size={26} />
+        <span>
+          <small>Opening Hours</small>
+          <strong>{SITE.hours}</strong>
+        </span>
       </div>
     </div>
   );
