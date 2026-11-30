@@ -11,7 +11,7 @@ export default function TestimonialCard({ testimonial }) {
           <Icon key={i} name="star" size={17} className={i < rating ? 'is-on' : ''} />
         ))}
       </div>
-      <blockquote className="t-card__quote">“{quote}”</blockquote>
+      <blockquote className="t-card__quote">{quote}</blockquote>
       <figcaption className="t-card__author">
         <span className="t-card__avatar" aria-hidden="true">
           {name.charAt(0)}
