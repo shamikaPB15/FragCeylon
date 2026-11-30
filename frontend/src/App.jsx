@@ -9,6 +9,7 @@ import Home from './pages/Home/Home.jsx';
 import About from './pages/About/About.jsx';
 import Products from './pages/Products/Products.jsx';
 import Contact from './pages/Contact/Contact.jsx';
+import ProductDetail from './pages/ProductDetail/ProductDetail.jsx';
 import NotFound from './pages/NotFound/NotFound.jsx';
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/products/:slug" element={<ProductDetail />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
